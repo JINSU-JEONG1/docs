@@ -64,7 +64,7 @@ Precedence:
 | Spacing and margins | Balanced and slightly relaxed; preserve roughly 25–35% visual breathing room when the format permits |
 | Shapes and recurring motifs | Modestly rounded information containers, orderly grids, and light dividers; avoid turning every section into a card |
 | Icons, illustrations, and photography | Use simple linear icons and rich, purposeful visual material; give each visual one primary focal point rather than several competing effects |
-| Tables and charts | Pale-lavender table headers, horizontal dividers, and charts that use lavender for the primary message and grayscale for comparison |
+| Tables and charts | Unfilled bold table headers with a dark bottom rule, horizontal dividers, and charts that use lavender for the primary message and grayscale for comparison |
 
 ### Color roles
 
@@ -75,7 +75,7 @@ Precedence:
 | Primary text | `#202026` | Headings and body text |
 | Secondary text | `#666672` | Captions, metadata, and supporting information |
 | Divider | `#E5E3E9` | Borders, separators, and inactive structure |
-| Pale lavender | `#ECE8F6` | Highlight fills, selected areas, and table-header fills |
+| Pale lavender | `#ECE8F6` | Highlight fills and selected areas |
 | Lavender | `#8B72BE` | Icons, chart series, key numbers, and small accents |
 | Dark lavender | `#60468F` | Links, emphasis text, and accessible accents on light backgrounds |
 
@@ -108,7 +108,7 @@ Semantic colors are exceptions to the grayscale-and-lavender system. Use them on
 
 ### Tables
 
-- Use `#ECE8F6` for the header fill, `#202026` for header text, and `#E5E3E9` for dividers.
+- Leave table headers unfilled. Set header text in bold `#202026` and separate the header from the body with a single `#202026` bottom rule. Use `#E5E3E9` for body dividers.
 - Prefer horizontal dividers and omit vertical grid lines unless they are necessary to follow a dense matrix.
 - Keep ordinary body rows white. Use extremely subtle alternating row fills only when a long table is difficult to track horizontally.
 - Align text to the left and numeric values to the right. Keep alignment consistent within each column.
@@ -217,7 +217,19 @@ Undecided.
 
 ### Excel
 
-Undecided.
+기준 시안은 2026-11-21에 선택했습니다(`templates/excel/[draft]design-option-a-input-1.png`). 공통 표 규칙을 따르는 미니멀 라인 방식이고, 사람이 적는 입력칸만 연한 테두리로 구분합니다.
+
+- **시트 여백:** 격자선을 끄고 A열(너비 2)과 1행을 빈 여백으로 둡니다. 제목은 B2, 부제는 B3에 둡니다.
+- **글자:** 제목은 16pt Bold, 부제는 10pt `#666672`, 헤더와 본문은 10pt를 씁니다.
+- **헤더:** 채움 없이 Bold 글씨와 아래쪽 `#202026` 선 하나로 구분합니다. 행 높이는 28pt입니다.
+- **본문:** 흰 바탕에 행 높이 22pt, 행 사이에는 `#E5E3E9` 가로선만 둡니다.
+- **정렬:** 글자는 왼쪽(들여쓰기 1), 숫자는 오른쪽, Y/N과 코드 값은 가운데입니다. 헤더도 같은 열의 데이터 정렬을 따릅니다.
+- **입력칸과 계산칸:** 입력칸은 `#E5E3E9` 얇은 사각 테두리로 감쌉니다. 수식으로 채워지는 칸은 테두리 없이 `#666672` 글씨로 두어 고치지 않는 칸임을 드러냅니다.
+- **강조:** 셀 값에 배경색이나 글자색을 입히지 않습니다. 상태 색은 실제 오류나 경고를 알릴 때만 씁니다.
+- **사용 편의:** 헤더 아래 틀 고정과 자동 필터를 기본으로 켭니다. 선택지가 정해진 칸은 드롭다운으로 제한합니다.
+- **작성용 양식:** 남에게 작성을 맡기는 파일은 첫 시트에 작성 안내(시트 용도, 작성 순서, 입력 규칙, 예시)를 둡니다.
+
+기본 양식은 `templates/excel/`에 둡니다.
 
 ### PDF
 
